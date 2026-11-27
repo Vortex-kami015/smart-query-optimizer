@@ -251,14 +251,9 @@ docker-compose up --build
 
 ### 2. Backend (Render)
 1. Push this repository to GitHub.
-2. In Render Dashboard, click **New + > Web Service** and connect your repository.
-3. Set:
-   - **Root Directory:** `backend`
-   - **Build Command:** `pip install -r requirements.txt`
-   - **Start Command:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-4. Add Environment Variable:
-   - `DATABASE_URL`: *(Your Neon PostgreSQL connection string)*
-   - `SECRET_KEY`: *(Random secure 32+ character string)*
+2. In Render Dashboard, create a **Blueprint** and connect this repository's `main` branch.
+3. Render reads `render.yaml` to create the backend and its PostgreSQL database. The Blueprint generates a `SECRET_KEY` and wires `DATABASE_URL` to the database.
+4. The included free PostgreSQL database expires after 30 days. Upgrade it before expiry to keep it and its data; alternatively, replace the database resource with a persistent Neon connection.
 
 ### 3. Frontend (Vercel)
 1. Import the repository in [vercel.com](https://vercel.com).

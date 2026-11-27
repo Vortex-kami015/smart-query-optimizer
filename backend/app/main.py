@@ -12,12 +12,8 @@ import app.models
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Auto create tables for local SQLite / PostgreSQL
-    try:
-        Base.metadata.create_all(bind=engine)
-        print("Database schema verified and tables synchronized successfully.")
-    except Exception as e:
-        print(f"Database initialization notice: {e}")
+    Base.metadata.create_all(bind=engine)
+    print("Database schema verified and tables synchronized successfully.")
     yield
 
 app = FastAPI(
