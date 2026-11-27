@@ -1,4 +1,5 @@
 import pytest
+from app.core.config import Settings
 from app.engines import (
     SQLParserEngine,
     PerformanceAnalysisEngine,
@@ -58,3 +59,13 @@ def test_normalization_engine():
     assert res.is2NF is False
     assert len(res.violations) >= 1
     assert len(res.correctedTables) >= 2
+
+@pytest.mark.parametrize("url", [
+    "postgres://user:password@localhost/database",
+    "postgresql://user:password@localhost/database",
+])
+def test_postgresql_url_uses_installed_psycopg2_driver(url):
+    settings = Settings(DATABASE_URL=url)
+    assert settings.sync_database_url == (
+        "postgresql+psycopg2://user:password@localhost/database"
+    )
